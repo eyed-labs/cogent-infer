@@ -32,7 +32,7 @@ This repository holds the inference code only. The weights are on the model page
 Parameter counts are read from the weights: backbone plus reader head.
 
 - Paper: to appear; the link will be added here.
-- Model pages: `glim-oss/cogent-nano`, `glim-oss/cogent-small`, `glim-oss/cogent-base`, `glim-oss/cogent-large`
+- Model pages: `eyed-labs/cogent-nano`, `eyed-labs/cogent-small`, `eyed-labs/cogent-base`, `eyed-labs/cogent-large`
 - Results are reported in the paper and on the model pages, not here.
 
 ## How it works
@@ -59,7 +59,7 @@ probabilities.
 ## Install
 
 ```
-git clone https://github.com/glim-oss/cogent-infer && cd cogent-infer
+git clone https://github.com/eyed-labs/cogent-infer && cd cogent-infer
 pip install .
 ```
 
@@ -70,14 +70,14 @@ which older transformers versions do not accept.
 Then download a model repository into a folder, for example with the Hugging Face CLI:
 
 ```
-hf download glim-oss/cogent-large --local-dir cogent-large
+hf download eyed-labs/cogent-large --local-dir cogent-large
 ```
 
 Cogent-Large's repository holds six copies of the model (three seeds, each in bf16 and fp32), 6.7 GB in all.
 The default model alone is 0.8 GB:
 
 ```
-hf download glim-oss/cogent-large --local-dir cogent-large --exclude "seed*/*" --exclude "fp32/*"
+hf download eyed-labs/cogent-large --local-dir cogent-large --exclude "seed*/*" --exclude "fp32/*"
 ```
 
 Leave out `--exclude "fp32/*"` if your CPU has no `avx512_bf16` (see CPU notes), and both for the 3-seed ensemble.
